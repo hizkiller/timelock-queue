@@ -8,7 +8,9 @@
 - Verify that `admin`, `minDelay`, and `gracePeriod` match the intended configuration.
 - Confirm that `pendingAdmin` is zero after deployment.
 - Queue a harmless call and confirm that `CallQueued` is emitted with the expected identifier.
+- Confirm that execution before `eta` reverts with `CallNotReady`.
 - Execute the queued call after the ETA and confirm that `CallExecuted` is emitted.
+- Confirm that execution after `eta + gracePeriod` reverts with `CallExpired`.
 - Test cancellation with a second queued call and confirm that `CallCanceled` is emitted.
 - Index `CallQueued`, `CallExecuted`, and `CallCanceled` by identifier.
 - Watch for `AdminChangeStarted` and `AdminChanged` events during admin transfers.
